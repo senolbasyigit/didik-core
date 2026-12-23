@@ -1,10 +1,10 @@
 [package]
-name = "bytelens"
+name = "didik-core"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/senolbasyigit/bytelens"
+repository = "https://github.com/senolbasyigit/didik-core"
 description = "Building blocks for reading hostile files: bounded readers, inflate with a hard output limit, hashes, JSON and terminal-safe text. No dependencies."
 keywords = ["parser", "security", "inflate", "forensics", "binary"]
 categories = ["parser-implementations", "encoding"]

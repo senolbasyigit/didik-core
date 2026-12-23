@@ -1,4 +1,4 @@
-use bytelens::{ErrorKind, inflate, mutate::storm};
+use didik_core::{ErrorKind, inflate, mutate::storm};
 
 const REPEAT: &[u8] = include_bytes!("data/repeat.txt");
 const MIXED: &[u8] = include_bytes!("data/mixed.txt");

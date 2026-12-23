@@ -1,6 +1,6 @@
 //! Decompresses gzip, zlib or raw DEFLATE from a file to standard output.
 
-use bytelens::{cli, inflate};
+use didik_core::{cli, inflate};
 use std::{io::Write, process::ExitCode};
 
 fn main() -> ExitCode {

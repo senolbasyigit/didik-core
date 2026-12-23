@@ -1,5 +1,5 @@
-use bytelens::hash::{adler32, crc32, hex, md5, sha1, sha256};
-use bytelens::{Endian, ErrorKind, Json, Reader, cli::Args, entropy, path, text};
+use didik_core::hash::{adler32, crc32, hex, md5, sha1, sha256};
+use didik_core::{Endian, ErrorKind, Json, Reader, cli::Args, entropy, path, text};
 
 #[test]
 fn published_hash_vectors() {
