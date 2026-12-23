@@ -155,3 +155,16 @@ fn arguments() {
     assert!(parse(&["--nope"]).is_err());
     assert!(parse(&["--json=1"]).is_err());
 }
+
+#[test]
+fn tables_align_and_one_long_cell_stays_cheap() {
+    let row = |a: &str, b: &str| vec![a.to_owned(), b.to_owned()];
+    let out = text::table(&["name", "n"], &[row("a", "1"), row("long\u{1b}", "2")]);
+    assert_eq!(out, "name        n\na           1\nlong\\u{1b}  2\n");
+
+    let mut rows = vec![row("a", "1"); 1000];
+    rows.push(row(&"x".repeat(100_000), "2"));
+    let out = text::table(&["name", "n"], &rows);
+    assert!(out.len() < 200_000);
+    assert!(out.contains(&"x".repeat(100_000)));
+}

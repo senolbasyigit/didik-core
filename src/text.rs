@@ -78,6 +78,9 @@ pub fn hexdump(data: &[u8], base: u64) -> String {
 }
 
 /// Aligns rows into columns separated by two spaces. Cells are made safe.
+///
+/// A column is padded to 80 characters at most, so one very long cell cannot
+/// multiply the size of the output by the number of rows.
 pub fn table<R: AsRef<[String]>>(header: &[&str], rows: &[R]) -> String {
     let rows: Vec<Vec<String>> = std::iter::once(header.iter().map(|h| (*h).to_owned()).collect())
         .chain(
@@ -88,7 +91,7 @@ pub fn table<R: AsRef<[String]>>(header: &[&str], rows: &[R]) -> String {
     let mut width = vec![0; rows.iter().map(Vec::len).max().unwrap_or(0)];
     for row in &rows {
         for (w, cell) in width.iter_mut().zip(row) {
-            *w = (*w).max(cell.chars().count());
+            *w = (*w).max(cell.chars().count().min(80));
         }
     }
     let mut out = String::new();
