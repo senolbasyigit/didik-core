@@ -5,7 +5,11 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+pub mod entropy;
 pub mod error;
+pub mod hash;
+pub mod inflate;
+pub mod mutate;
 pub mod reader;
 pub mod text;
 
